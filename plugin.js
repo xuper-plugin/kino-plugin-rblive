@@ -545,7 +545,11 @@ async function screenBase({ state }) {
     if (!vis.length) {
       children.push({ type: "emptyState", title: q ? "Sin resultados" : "Sin partidos en vivo", icon: "live" });
     } else {
-      children.push({ type: "ListView", flex: 1, columns: 1, gap: 12, items: vis.map(matchRow) });
+// Kino draws at most 600 nodes per screen and reads the Scaffold's floatingActionButton after the body: a row is ~10 nodes,
+      // so more than 50 rows would push the Telegram button out (and the rows past ~58 were dropped anyway).
+      const MAX_ROWS = 50;
+      if (vis.length > MAX_ROWS) children.push({ type: "Text", text: `Mostrando ${MAX_ROWS} de ${vis.length}: usa el buscador o las pestañas para ver el resto`, color: "muted", style: "caption" });
+      children.push({ type: "ListView", flex: 1, columns: 1, gap: 12, items: vis.slice(0, MAX_ROWS).map(matchRow) });
     }
     body = { type: "Column", padding: 12, gap: 12, children };
   }
