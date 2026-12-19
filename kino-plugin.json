@@ -1,7 +1,7 @@
 {
   "id": "rblive",
   "name": "RBLive Deportes",
-  "version": "0.9.5",
+  "version": "0.10.0",
   "apiVersion": 19,
   "entry": "plugin.js",
   "author": "xuper-plugin",
@@ -15,7 +15,8 @@
   "hosts": [
     "apis-data-defra10.tcpwe138stya.ru",
     "apis-data10.tcpwe138stya.ru",
-    "www.rbtvplus18.website"
+    "www.rbtvplus18.website",
+    "raw.githubusercontent.com"
   ],
   "browser": true,
   "liveStreamHosts": "any",
